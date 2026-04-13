@@ -1,0 +1,51 @@
+def calculator():
+    print("=== SIMPLE CALCULATOR ===")
+    print("Operations: +, -, *, /")
+    print("Type 'quit' to exit\n")
+    
+    while True:
+        try:
+            # Get first number
+            num1 = float(input("Enter first number: "))
+            
+            # Get operation
+            operation = input("Enter operation (+, -, *, /): ").strip()
+            
+            # Validate operation
+            if operation not in ['+', '-', '*', '/']:
+                print("Invalid operation! Please use +, -, *, or /")
+                continue
+            
+            # Get second number
+            num2 = float(input("Enter second number: "))
+            
+            # Perform calculation
+            if operation == '+':
+                result = num1 + num2
+            elif operation == '-':
+                result = num1 - num2
+            elif operation == '*':
+                result = num1 * num2
+            elif operation == '/':
+                if num2 == 0:
+                    print("Error: Division by zero!")
+                    continue
+                result = num1 / num2
+            
+            # Display result
+            print(f"\nResult: {num1} {operation} {num2} = {result}")
+            print("-" * 30)
+            
+        except ValueError:
+            user_input = input().strip().lower()
+            if user_input == 'quit':
+                print("Thanks for using the calculator!")
+                break
+            print("Invalid input! Please enter valid numbers or 'quit' to exit.")
+        except KeyboardInterrupt:
+            print("\n\nThanks for using the calculator!")
+            break
+
+# Run the calculator
+if __name__ == "__main__":
+    calculator()
